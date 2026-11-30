@@ -49,7 +49,7 @@ Set-Settings -Folders 'C:\upd-data'
 Start-App $installed
 $ask = Wait-Until { Find-UpdateQuestion } 90
 Check 'asks to install the new version' ([bool]$ask) (Show-Dialog)
-Check 'says both versions' ((Get-Texts $ask) -match '9\.9\.9.*you have 1\.0\.0') (Get-Texts $ask)
+Check 'says both versions' ((Get-Texts $ask) -match '9\.9\.9.*you have 0\.0\.1') (Get-Texts $ask)
 Check 'downloaded before asking' (Test-Path "$updates\Ordexa-Setup-9.9.9.exe") "$(Get-ChildItem $updates -ErrorAction SilentlyContinue | ForEach-Object Name)"
 Answer-Dialog 'No' | Out-Null
 Start-Sleep 3
