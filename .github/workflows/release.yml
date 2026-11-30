@@ -37,7 +37,7 @@ jobs:
           $bump = @($env:LABELS -split ',' | Where-Object { $_ -in 'hotfix', 'update', 'major update' })
           if ($bump.Count -ne 1) { throw "The pull request needs exactly one release label (hotfix, update or major update), not '$env:LABELS'." }
           $latest = git tag --list 'v*' --sort=-v:refname | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } | Select-Object -First 1
-          $v = & .github/scripts/next-version.ps1 -Latest ($latest -replace '^v') -Bump $bump[0]
+          $v = & .github/scripts/next-version.ps1 -Latest ("$latest" -replace '^v') -Bump $bump[0]
           "Latest: '$latest', label: '$($bump[0])', new version: $v"
           "value=$v" >> $env:GITHUB_OUTPUT
       - run: dotnet test tests/Ordexa.Core.Tests -c Release
