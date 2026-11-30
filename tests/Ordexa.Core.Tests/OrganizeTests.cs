@@ -6,16 +6,13 @@ namespace Ordexa.Core.Tests;
 public sealed class OrganizeTests : IDisposable
 {
     // Not under %TEMP%: that is inside AppData, which the critical-path guard refuses to touch.
-    private readonly string _root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "OrdexaTests", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "OrdexaTests-" + Guid.NewGuid().ToString("N"));
 
     public OrganizeTests() => Directory.CreateDirectory(_root);
 
     public void Dispose()
     {
         Directory.Delete(_root, recursive: true);
-        var parent = Path.GetDirectoryName(_root)!;
-        if (!Directory.EnumerateFileSystemEntries(parent).Any())
-            Directory.Delete(parent);
     }
 
     private string P(string relative) => Path.Combine(_root, relative);

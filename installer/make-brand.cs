@@ -22,7 +22,7 @@ static class Program
         var brand = Path.GetFullPath("src/Ordexa.App/Assets/Brand");
         var installer = Path.GetFullPath("installer/Assets");
 
-        // Each icon size comes from the drawing made for it (small sizes are simplified, not shrunk).
+        // Each icon size comes from the drawing made for it: the same symbol, pixel-fitted at small sizes.
         (int Size, string Source)[] frames = [(16, "16"), (20, "20"), (24, "24"), (32, "32"), (40, "48"), (48, "48"), (64, "256"), (256, "256")];
         var pngs = frames.Select(f => Png(Render(Path.Combine(brand, $"ordexa-symbol-{f.Source}.svg"), f.Size, f.Size))).ToList();
         WriteIco(Path.GetFullPath("src/Ordexa.App/Ordexa.ico"), frames.Select(f => f.Size).ToArray(), pngs);
