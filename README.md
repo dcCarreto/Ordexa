@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="src/Ordexa.App/Assets/Brand/ordexa-symbol-256.svg" alt="Ordexa logo" width="96" height="96">
+
 # Ordexa
 
 **Find, preview and organize the files scattered around your Windows PC, in a few clicks, with undo.**
