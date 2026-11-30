@@ -1,0 +1,18 @@
+# Builds everything and runs the core unit tests on a fresh Windows runner (a throwaway machine, like the sandbox).
+# The end-to-end UI steps need Windows Sandbox and stay local (tests/sandbox).
+name: CI
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build Ordexa.slnx -c Release
+      - run: dotnet test tests/Ordexa.Core.Tests -c Release --no-build

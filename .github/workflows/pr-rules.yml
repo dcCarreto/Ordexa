@@ -1,0 +1,21 @@
+# Pull requests into main must come from dev and carry exactly one release label, which picks the next version
+# (.github/workflows/release.yml). Required check on main.
+name: PR rules
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+    branches: [main]
+
+jobs:
+  release-label:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: pwsh
+        env:
+          HEAD: ${{ github.head_ref }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if ($env:HEAD -ne 'dev') { throw "Pull requests into main come from dev, not '$env:HEAD'. Open it into dev first." }
+          $bump = @($env:LABELS -split ',' | Where-Object { $_ -in 'hotfix', 'update', 'major update' })
+          if ($bump.Count -ne 1) { throw "Add exactly one release label: hotfix, update or major update (now: '$env:LABELS')." }
+          "Release label: $($bump[0])"

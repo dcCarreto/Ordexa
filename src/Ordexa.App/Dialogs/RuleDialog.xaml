@@ -1,0 +1,26 @@
+<Window x:Class="Ordexa.App.RuleDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{StaticResource Rule_Title}" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource DialogWindow}">
+    <StackPanel>
+        <StackPanel Margin="24">
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource DialogTitle}" Margin="0,0,0,8" />
+            <TextBlock Text="{StaticResource Rule_Help}" TextWrapping="Wrap" Margin="0,0,0,16" Foreground="{DynamicResource Ordexa.TextSecondary}" />
+            <TextBlock Text="{StaticResource Rule_Kind}" Style="{StaticResource FieldLabel}" />
+            <ComboBox x:Name="KindBox" AutomationProperties.Name="{StaticResource Rule_Kind}" DisplayMemberPath="Label" SelectionChanged="OnChanged" />
+            <TextBlock Text="{StaticResource Rule_Extensions}" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+            <TextBox x:Name="ExtensionsBox" AutomationProperties.Name="{StaticResource Rule_Extensions}" Style="{StaticResource FieldBox}" TextChanged="OnChanged" />
+            <TextBlock Text="{StaticResource Rule_From}" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+            <ComboBox x:Name="FromBox" AutomationProperties.Name="{StaticResource Rule_From}" DisplayMemberPath="Label" />
+            <TextBlock Text="{StaticResource Rule_To}" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+            <ComboBox x:Name="ToBox" AutomationProperties.Name="{StaticResource Rule_To}" DisplayMemberPath="Label" SelectionChanged="OnChanged" />
+        </StackPanel>
+        <Border Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Content="{StaticResource Button_Save}" IsDefault="True" IsEnabled="False" Click="OnOk" />
+                <Button Style="{StaticResource DialogButton}" Content="{StaticResource Button_Cancel}" IsCancel="True" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

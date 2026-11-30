@@ -1,0 +1,55 @@
+<UserControl x:Class="Ordexa.App.PreviewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <StackPanel x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="300">
+            <TextBlock Text="&#xE8B3;" Style="{StaticResource Glyph}" FontSize="48" HorizontalAlignment="Center" Foreground="{DynamicResource Ordexa.TextSecondary}" />
+            <TextBlock Text="{StaticResource Preview_Empty}" Margin="0,16,0,0" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <DockPanel x:Name="Details" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+                <DockPanel>
+                    <Image x:Name="FileIcon" Width="32" Height="32" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="FileName" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="20" LineHeight="28" FontWeight="SemiBold"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                </DockPanel>
+                <Border x:Name="ProgramWarning" Margin="0,12,0,0" Padding="12,8" CornerRadius="8" BorderThickness="1"
+                        BorderBrush="{DynamicResource Ordexa.WarningBadgeBorder}" Visibility="Collapsed">
+                    <DockPanel>
+                        <TextBlock Text="&#xE7BA;" Style="{StaticResource Glyph}" Margin="0,2,8,0" VerticalAlignment="Top" Foreground="{DynamicResource Ordexa.Warning}" />
+                        <TextBlock Text="{StaticResource Warning_ProgramFolder}" TextWrapping="Wrap" FontSize="12" />
+                    </DockPanel>
+                </Border>
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Grid.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,2,12,2" />
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                            <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                        </Style>
+                    </Grid.Resources>
+                    <TextBlock Text="{StaticResource Column_Type}" />
+                    <TextBlock x:Name="TypeText" Grid.Column="1" />
+                    <TextBlock Grid.Row="1" Text="{StaticResource Column_Size}" />
+                    <TextBlock x:Name="SizeText" Grid.Row="1" Grid.Column="1" />
+                    <TextBlock Grid.Row="2" Text="{StaticResource Column_Modified}" />
+                    <TextBlock x:Name="ModifiedText" Grid.Row="2" Grid.Column="1" />
+                    <TextBlock Grid.Row="3" Text="{StaticResource Preview_Created}" />
+                    <TextBlock x:Name="CreatedText" Grid.Row="3" Grid.Column="1" />
+                    <TextBlock Grid.Row="4" Text="{StaticResource Column_Folder}" />
+                    <TextBlock x:Name="FolderText" Grid.Row="4" Grid.Column="1" />
+                </Grid>
+            </StackPanel>
+            <ContentControl x:Name="ContentHost" />
+        </DockPanel>
+    </Grid>
+</UserControl>

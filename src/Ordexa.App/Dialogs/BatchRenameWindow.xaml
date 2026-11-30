@@ -1,0 +1,162 @@
+<Window x:Class="Ordexa.App.BatchRenameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{StaticResource BatchRename_Title}" Width="900" Height="640" MinWidth="700" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource DialogWindow}">
+    <Window.Resources>
+        <!-- Rows with a problem: red tint (and a red bar + error glyph in the first column) -->
+        <Style x:Key="PreviewRow" TargetType="DataGridRow" BasedOn="{StaticResource ListRow}">
+            <Setter Property="Background" Value="{DynamicResource Ordexa.DangerBackground}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Error}" Value="{x:Null}">
+                    <Setter Property="Background" Value="Transparent" />
+                </DataTrigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Ordexa.ListHover}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Ordexa.ListSelection}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="PreviewHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource ListHeader}">
+            <Setter Property="Background" Value="{DynamicResource Ordexa.SidebarBackground}" />
+        </Style>
+        <Style x:Key="NewNameText" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Foreground" Value="{DynamicResource Ordexa.Danger}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Error}" Value="{x:Null}">
+                    <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextPrimary}" />
+                    <Setter Property="FontWeight" Value="Normal" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ProblemText" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Foreground" Value="{DynamicResource Ordexa.Danger}" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Style="{StaticResource DialogFooter}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Content="{StaticResource BatchRename_Apply}" IsDefault="True" Click="OnApply" />
+                    <Button Style="{StaticResource DialogButton}" Content="{StaticResource Button_Cancel}" IsCancel="True" Margin="8,0,0,0" />
+                </StackPanel>
+                <TextBlock x:Name="SummaryText" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource DialogTitle}" Margin="0,0,0,16" />
+
+            <!-- Fields: label above each box, four columns -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.ColumnSpan="7" Margin="0,0,0,12">
+                    <TextBlock Text="{StaticResource BatchRename_Pattern}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="PatternBox" Style="{StaticResource FieldBox}" Text="{}{name}" TextChanged="OnChanged" />
+                    <TextBlock Text="{StaticResource BatchRename_TokensHelp}" Style="{StaticResource FieldLabel}" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                    <TextBlock Text="{StaticResource BatchRename_Find}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="FindBox" Style="{StaticResource FieldBox}" TextChanged="OnChanged" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,12">
+                    <TextBlock Text="{StaticResource BatchRename_Replace}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="ReplaceBox" Style="{StaticResource FieldBox}" TextChanged="OnChanged" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="4" Margin="0,0,0,12">
+                    <TextBlock Text="{StaticResource BatchRename_Prefix}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="PrefixBox" Style="{StaticResource FieldBox}" TextChanged="OnChanged" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="6" Margin="0,0,0,12">
+                    <TextBlock Text="{StaticResource BatchRename_Suffix}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="SuffixBox" Style="{StaticResource FieldBox}" TextChanged="OnChanged" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2">
+                    <TextBlock Text="{StaticResource BatchRename_Case}" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="CaseBox" MinHeight="32" HorizontalAlignment="Stretch" SelectedIndex="0" SelectionChanged="OnChanged">
+                        <ComboBoxItem Content="{StaticResource BatchRename_CaseUnchanged}" />
+                        <ComboBoxItem Content="{StaticResource BatchRename_CaseUpper}" />
+                        <ComboBoxItem Content="{StaticResource BatchRename_CaseLower}" />
+                        <ComboBoxItem Content="{StaticResource BatchRename_CaseTitle}" />
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="2">
+                    <TextBlock Text="{StaticResource BatchRename_Start}" Style="{StaticResource FieldLabel}" />
+                    <TextBox x:Name="StartBox" Style="{StaticResource FieldBox}" Text="1" TextChanged="OnChanged" />
+                </StackPanel>
+                <CheckBox x:Name="RegexBox" Grid.Row="2" Grid.Column="4" Grid.ColumnSpan="3" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                          Content="{StaticResource BatchRename_Regex}" Checked="OnChanged" Unchecked="OnChanged" />
+            </Grid>
+
+            <!-- Before → after preview -->
+            <Border Grid.Row="2" Margin="0,16,0,0" CornerRadius="8" BorderThickness="1" Padding="1" BorderBrush="{DynamicResource Ordexa.Border}"
+                    Background="{DynamicResource Ordexa.CardSurface}">
+                <DataGrid x:Name="PreviewGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False"
+                          RowHeight="34" Background="Transparent" BorderThickness="0"
+                          ColumnHeaderStyle="{StaticResource PreviewHeader}" RowStyle="{StaticResource PreviewRow}" CellStyle="{StaticResource ListCell}">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="40" CanUserResize="False" CellStyle="{StaticResource FlushCell}">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Border x:Name="Bar" Width="3" HorizontalAlignment="Left" Background="{DynamicResource Ordexa.Danger}" />
+                                        <TextBlock x:Name="Icon" Text="&#xE783;" Style="{StaticResource Glyph}" HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource Ordexa.Danger}" />
+                                    </Grid>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Error}" Value="{x:Null}">
+                                            <Setter TargetName="Bar" Property="Visibility" Value="Collapsed" />
+                                            <Setter TargetName="Icon" Property="Text" Value="&#xE73E;" />
+                                            <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource Ordexa.Success}" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="{StaticResource BatchRename_Current}" Binding="{Binding CurrentName}" Width="*" ElementStyle="{StaticResource MetaText}" />
+                        <DataGridTemplateColumn Width="32" CanUserResize="False" CellStyle="{StaticResource FlushCell}">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="&#xE72A;" Style="{StaticResource Glyph}" HorizontalAlignment="Center" Foreground="{DynamicResource Ordexa.TextSecondary}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="{StaticResource BatchRename_New}" Binding="{Binding NewName}" Width="*" ElementStyle="{StaticResource NewNameText}" />
+                        <DataGridTextColumn Header="{StaticResource BatchRename_Problem}" Binding="{Binding Error}" Width="220" ElementStyle="{StaticResource ProblemText}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,36 @@
+<Window x:Class="Ordexa.App.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{StaticResource Settings_Title}" Width="500" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource DialogWindow}">
+    <StackPanel>
+        <StackPanel Margin="24">
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource DialogTitle}" Margin="0,0,0,16" />
+
+            <TextBlock Text="{StaticResource Settings_Language}" Style="{StaticResource FieldLabel}" />
+            <ComboBox x:Name="LanguageBox" AutomationProperties.Name="{StaticResource Settings_Language}" MinHeight="32" HorizontalAlignment="Left" MinWidth="220">
+                <ComboBoxItem Content="English" Tag="en" />
+                <ComboBoxItem Content="Português (Brasil)" Tag="pt-BR" />
+            </ComboBox>
+            <TextBlock Text="{StaticResource Settings_LanguageNote}" Style="{StaticResource FieldLabel}" Margin="0,4,0,0" />
+
+            <TextBlock Text="{StaticResource Settings_Startup}" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+            <CheckBox x:Name="StartWithWindowsBox" Content="{StaticResource Tray_StartWithWindows}" />
+            <CheckBox x:Name="KeepRunningBox" Content="{StaticResource Tray_KeepRunning}" Margin="0,4,0,0" />
+
+            <TextBlock Text="{StaticResource Settings_Updates}" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+            <CheckBox x:Name="UpdatesBox" Content="{StaticResource Settings_CheckForUpdates}" />
+            <TextBlock Text="{StaticResource Settings_UpdatesNote}" Style="{StaticResource FieldLabel}" Margin="0,4,0,0" />
+
+            <TextBlock Text="{StaticResource Settings_Data}" Style="{StaticResource FieldLabel}" Margin="0,16,0,4" />
+            <Button x:Name="DataFolderButton" Style="{StaticResource DialogButton}" HorizontalAlignment="Left" Tag="&#xE838;" ContentTemplate="{StaticResource GlyphContent}"
+                    Content="{StaticResource Settings_OpenDataFolder}" Click="OnOpenDataFolder" />
+        </StackPanel>
+        <Border Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Content="{StaticResource Button_Save}" IsDefault="True" Click="OnSave" />
+                <Button Style="{StaticResource DialogButton}" Content="{StaticResource Button_Cancel}" IsCancel="True" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

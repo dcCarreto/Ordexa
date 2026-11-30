@@ -1,0 +1,58 @@
+# Publishes a new version every time a pull request is merged into main (see CONTRIBUTING.md).
+# The pull request's label picks the version: hotfix -> X.Y.Z+1, update -> X.Y+1.0, major update -> X+1.0.0.
+# The first release is 0.0.1. Tests, builds the installer with that version and attaches it to a GitHub release
+# tagged vX.Y.Z. Installed copies of Ordexa look for it there (src/Ordexa.App/AutoUpdate.cs), download it and ask
+# the user before installing.
+name: Release
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write # create the tag and the release
+
+concurrency:
+  group: release # one release at a time, so two merges never get the same version
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.pull_request.merged
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0 # all tags, to find the latest version
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Next version
+        id: version
+        shell: pwsh
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          $bump = @($env:LABELS -split ',' | Where-Object { $_ -in 'hotfix', 'update', 'major update' })
+          if ($bump.Count -ne 1) { throw "The pull request needs exactly one release label (hotfix, update or major update), not '$env:LABELS'." }
+          $latest = git tag --list 'v*' --sort=-v:refname | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } | Select-Object -First 1
+          $v = & .github/scripts/next-version.ps1 -Latest ($latest -replace '^v') -Bump $bump[0]
+          "Latest: '$latest', label: '$($bump[0])', new version: $v"
+          "value=$v" >> $env:GITHUB_OUTPUT
+      - run: dotnet test tests/Ordexa.Core.Tests -c Release
+      # UpdateRepository tells the app where to look for the next release
+      - run: dotnet publish src/Ordexa.App -c Release -r win-x64 --self-contained -o publish -p:Version=${{ steps.version.outputs.value }} -p:UpdateRepository=${{ github.repository }}
+      - name: Installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DAppVersion=${{ steps.version.outputs.value }}" installer\Ordexa.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.value }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: gh release create "v$env:VERSION" "dist/Ordexa-Setup-$env:VERSION.exe" --target $env:SHA --title "Ordexa $env:VERSION" --generate-notes

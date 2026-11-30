@@ -1,0 +1,20 @@
+<!-- First start: which language Ordexa uses (App.xaml.cs saves the answer). Shown before any language is chosen, so the text is in both. -->
+<Window x:Class="Ordexa.App.LanguageDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{StaticResource AppTitle}" Width="420" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" ShowInTaskbar="True" Style="{StaticResource DialogWindow}"
+        AutomationProperties.AutomationId="LanguageDialog">
+    <StackPanel>
+        <StackPanel Margin="24">
+            <TextBlock Text="Choose your language" Style="{StaticResource DialogTitle}" />
+            <TextBlock Text="Escolha o idioma" Style="{StaticResource DialogTitle}" Foreground="{DynamicResource Ordexa.TextSecondary}" />
+        </StackPanel>
+        <Border Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="PortugueseButton" Style="{StaticResource DialogButton}" Content="Português (Brasil)" Tag="pt-BR" Click="OnChoose" />
+                <Button x:Name="EnglishButton" Style="{StaticResource DialogButton}" Content="English" Tag="en" Click="OnChoose" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

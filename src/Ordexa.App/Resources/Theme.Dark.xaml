@@ -1,0 +1,56 @@
+<!-- Ordexa colors (the app is dark only). Generated from the brand token table (PLANO.md §10); App.xaml.cs swaps in Theme.HighContrast.xaml when Windows has high contrast on. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Ordexa.WindowBackground" Color="#1B201F" />
+    <SolidColorBrush x:Key="Ordexa.SidebarBackground" Color="#161A19" />
+    <SolidColorBrush x:Key="Ordexa.CardSurface" Color="#232A29" />
+    <SolidColorBrush x:Key="Ordexa.Border" Color="#36403E" />
+    <SolidColorBrush x:Key="Ordexa.BorderStrong" Color="#7E8D8A" />
+    <SolidColorBrush x:Key="Ordexa.TextPrimary" Color="#E7EEEC" />
+    <SolidColorBrush x:Key="Ordexa.TextSecondary" Color="#A9B7B4" />
+    <SolidColorBrush x:Key="Ordexa.TextDisabled" Color="#6B7876" />
+    <SolidColorBrush x:Key="Ordexa.Accent" Color="#5CC8BA" />
+    <SolidColorBrush x:Key="Ordexa.AccentHover" Color="#7AD5C9" />
+    <SolidColorBrush x:Key="Ordexa.AccentPressed" Color="#48B2A4" />
+    <SolidColorBrush x:Key="Ordexa.TextOnAccent" Color="#04221F" />
+    <SolidColorBrush x:Key="Ordexa.ListHover" Color="#2A3231" />
+    <SolidColorBrush x:Key="Ordexa.ListSelection" Color="#1E4642" />
+    <SolidColorBrush x:Key="Ordexa.DragOver" Color="#173A36" />
+    <SolidColorBrush x:Key="Ordexa.Success" Color="#6FCF82" />
+    <SolidColorBrush x:Key="Ordexa.Warning" Color="#F2C14E" />
+    <SolidColorBrush x:Key="Ordexa.WarningBadge" Color="#F2C14E" />
+    <SolidColorBrush x:Key="Ordexa.WarningBadgeBorder" Color="#F2C14E" />
+    <SolidColorBrush x:Key="Ordexa.TextOnWarning" Color="#2E1F00" />
+    <SolidColorBrush x:Key="Ordexa.Danger" Color="#FF8C82" />
+    <SolidColorBrush x:Key="Ordexa.DangerBackground" Color="#3A1D1B" />
+    <SolidColorBrush x:Key="Ordexa.Focus" Color="#9BE6DB" />
+    <SolidColorBrush x:Key="Ordexa.FocusInner" Color="#1B201F" />
+    <SolidColorBrush x:Key="Ordexa.SubtleFill" Color="#2C3433" />
+    <SolidColorBrush x:Key="Ordexa.SubtleFillPressed" Color="#262E2D" />
+    <SolidColorBrush x:Key="Ordexa.ControlFill" Color="#2C3433" />
+    <SolidColorBrush x:Key="Ordexa.DividerRow" Color="#2C3433" />
+    <SolidColorBrush x:Key="Ordexa.TextOnSelection" Color="#E7EEEC" />
+    <SolidColorBrush x:Key="Ordexa.TextSecondaryOnSelection" Color="#A9B7B4" />
+
+    <!-- Fluent keys the stock controls use, pointed at the brand colors -->
+    <StaticResource x:Key="ApplicationBackgroundBrush" ResourceKey="Ordexa.WindowBackground" />
+    <StaticResource x:Key="TextFillColorPrimaryBrush" ResourceKey="Ordexa.TextPrimary" />
+    <StaticResource x:Key="TextFillColorSecondaryBrush" ResourceKey="Ordexa.TextSecondary" />
+    <StaticResource x:Key="TextFillColorTertiaryBrush" ResourceKey="Ordexa.TextSecondary" />
+    <StaticResource x:Key="TextFillColorDisabledBrush" ResourceKey="Ordexa.TextDisabled" />
+    <StaticResource x:Key="TextOnAccentFillColorPrimaryBrush" ResourceKey="Ordexa.TextOnAccent" />
+    <StaticResource x:Key="AccentButtonForeground" ResourceKey="Ordexa.TextOnAccent" />
+    <StaticResource x:Key="AccentButtonForegroundPointerOver" ResourceKey="Ordexa.TextOnAccent" />
+    <StaticResource x:Key="AccentButtonForegroundPressed" ResourceKey="Ordexa.TextOnAccent" />
+    <StaticResource x:Key="AccentButtonBackground" ResourceKey="Ordexa.Accent" />
+    <StaticResource x:Key="AccentButtonBackgroundPointerOver" ResourceKey="Ordexa.AccentHover" />
+    <StaticResource x:Key="AccentButtonBackgroundPressed" ResourceKey="Ordexa.AccentPressed" />
+    <StaticResource x:Key="AccentButtonBackgroundDisabled" ResourceKey="Ordexa.SubtleFill" />
+    <StaticResource x:Key="AccentButtonForegroundDisabled" ResourceKey="Ordexa.TextDisabled" />
+    <StaticResource x:Key="FocusStrokeColorOuterBrush" ResourceKey="Ordexa.Focus" />
+    <StaticResource x:Key="FocusStrokeColorInnerBrush" ResourceKey="Ordexa.FocusInner" />
+    <StaticResource x:Key="ListBoxItemSelectedBackgroundThemeBrush" ResourceKey="Ordexa.ListSelection" />
+    <StaticResource x:Key="ListBoxItemSelectedForegroundThemeBrush" ResourceKey="Ordexa.TextPrimary" />
+    <StaticResource x:Key="DataGridRowSelectedBackgroundThemeBrush" ResourceKey="Ordexa.ListSelection" />
+    <StaticResource x:Key="DataGridRowSelectedForegroundThemeBrush" ResourceKey="Ordexa.TextPrimary" />
+</ResourceDictionary>
