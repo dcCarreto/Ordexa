@@ -10,9 +10,8 @@ public sealed class OperationsTests : IDisposable
     public void Dispose()
     {
         Directory.Delete(_root, recursive: true);
-        var parent = Path.GetDirectoryName(_root)!;
-        if (!Directory.EnumerateFileSystemEntries(parent).Any())
-            Directory.Delete(parent);
+        // Fails while another test class running in parallel still has its folder there: it removes the parent then
+        try { Directory.Delete(Path.GetDirectoryName(_root)!); } catch (IOException) { }
     }
 
     private string P(string relative) => Path.Combine(_root, relative);
