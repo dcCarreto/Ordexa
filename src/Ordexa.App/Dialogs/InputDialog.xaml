@@ -1,0 +1,23 @@
+<Window x:Class="Ordexa.App.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="460" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource DialogWindow}">
+    <StackPanel>
+        <StackPanel Margin="24">
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource DialogTitle}" Margin="0,0,0,16" />
+            <TextBlock x:Name="LabelText" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="ValueBox" Style="{StaticResource FieldBox}" TextChanged="OnTextChanged" />
+            <DockPanel Margin="0,4,0,0" Visibility="{Binding Text, ElementName=ErrorText, Converter={StaticResource NotEmptyToVisibility}}">
+                <TextBlock Text="&#xE783;" Style="{StaticResource Glyph}" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0" Foreground="{DynamicResource Ordexa.Danger}" />
+                <TextBlock x:Name="ErrorText" Style="{StaticResource FieldError}" />
+            </DockPanel>
+        </StackPanel>
+        <Border Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Content="{StaticResource Button_OK}" IsDefault="True" Click="OnOk" />
+                <Button Style="{StaticResource DialogButton}" Content="{StaticResource Button_Cancel}" IsCancel="True" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

@@ -1,0 +1,332 @@
+<Application x:Class="Ordexa.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Ordexa.App"
+             ThemeMode="Dark">
+    <!-- Ordexa is dark only (Windows 11 Fluent look, dark). High contrast still wins when Windows has it on. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- App.xaml.cs adds the brand colors (Resources/Theme.*.xaml) after these. -->
+                <ResourceDictionary Source="Resources/Strings.en.xaml" />
+                <ResourceDictionary Source="Resources/Brand.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Fixed brand accent instead of the Windows accent color (the dark theme uses the Light* shades). -->
+            <Color x:Key="SystemAccentColor">#1F9384</Color>
+            <Color x:Key="SystemAccentColorLight1">#48B2A4</Color>
+            <Color x:Key="SystemAccentColorLight2">#5CC8BA</Color>
+            <Color x:Key="SystemAccentColorLight3">#7AD5C9</Color>
+            <Color x:Key="SystemAccentColorDark1">#0F6E66</Color>
+            <Color x:Key="SystemAccentColorDark2">#0A4F49</Color>
+            <Color x:Key="SystemAccentColorDark3">#073B36</Color>
+
+            <local:FileSizeConverter x:Key="FileSize" />
+            <local:DateTimeConverter x:Key="DateTime" />
+            <local:CategoryLabelConverter x:Key="CategoryLabel" />
+            <local:CategoryGlyphConverter x:Key="CategoryGlyph" />
+            <local:FolderNameConverter x:Key="FolderName" />
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <local:NotEmptyToVisibilityConverter x:Key="NotEmptyToVisibility" />
+            <local:ShortcutConverter x:Key="Shortcut" />
+            <local:RuleSummaryConverter x:Key="RuleSummary" />
+            <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+            <!-- ============ Text ============ -->
+            <Style x:Key="SectionHeader" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="SecondaryText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            </Style>
+            <Style x:Key="DialogTitle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="LineHeight" Value="28" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="Glyph" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <!-- Type / Size / Modified / Folder columns -->
+            <Style x:Key="MetaText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondaryOnSelection}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="MetaTextRight" TargetType="TextBlock" BasedOn="{StaticResource MetaText}">
+                <Setter Property="HorizontalAlignment" Value="Right" />
+            </Style>
+
+            <!-- ============ Buttons ============ -->
+            <!-- Button content: icon glyph from Tag + text from Content -->
+            <DataTemplate x:Key="GlyphContent">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ButtonBase}}" Style="{StaticResource Glyph}" />
+                    <TextBlock Text="{Binding}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </DataTemplate>
+            <DataTemplate x:Key="SmallGlyphContent">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ButtonBase}}" Style="{StaticResource Glyph}" />
+                    <TextBlock Text="{Binding}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </DataTemplate>
+            <!-- Delete: only the glyph is red -->
+            <DataTemplate x:Key="DangerGlyphContent">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="Icon" Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ButtonBase}}" Style="{StaticResource Glyph}"
+                               Foreground="{DynamicResource Ordexa.Danger}" />
+                    <TextBlock Text="{Binding}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ButtonBase}}" Value="False">
+                        <Setter TargetName="Icon" Property="Foreground" Value="{DynamicResource Ordexa.TextDisabled}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <ControlTemplate x:Key="FlatButtonTemplate" TargetType="ButtonBase">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      RecognizesAccessKey="True" />
+                </Border>
+            </ControlTemplate>
+
+            <!-- Transparent button (toolbar, links): tinted on hover and press -->
+            <Style x:Key="SubtleButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Template" Value="{StaticResource FlatButtonTemplate}" />
+                <Setter Property="ContentTemplate" Value="{StaticResource GlyphContent}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextPrimary}" />
+                <Setter Property="Padding" Value="10,0" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Ordexa.SubtleFill}" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Ordexa.SubtleFillPressed}" />
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextDisabled}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- 24×24 glyph-only button (section headers, folder rows, destination cards) -->
+            <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource SubtleButton}">
+                <Setter Property="ContentTemplate" Value="{x:Null}" />
+                <!-- The glyph means nothing to a screen reader: it reads the tooltip instead -->
+                <Setter Property="AutomationProperties.Name" Value="{Binding ToolTip, RelativeSource={RelativeSource Self}}" />
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextPrimary}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Compact filled button: destination cards, Cancel in the status bar -->
+            <Style x:Key="SmallButton" TargetType="Button" BasedOn="{StaticResource SubtleButton}">
+                <Setter Property="ContentTemplate" Value="{StaticResource SmallGlyphContent}" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Background" Value="{DynamicResource Ordexa.ControlFill}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Ordexa.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+
+            <Style x:Key="DialogButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="MinWidth" Value="96" />
+                <Setter Property="MinHeight" Value="32" />
+            </Style>
+            <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="MinWidth" Value="96" />
+                <Setter Property="MinHeight" Value="32" />
+            </Style>
+
+            <!-- ============ Lists ============ -->
+            <!-- Sidebar item (categories): hover tint, selection with an accent bar -->
+            <Style x:Key="NavItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                <Setter Property="Margin" Value="0,0,0,2" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextPrimary}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="Bg" Background="Transparent" CornerRadius="4" Height="28" Padding="10,0">
+                                <Grid>
+                                    <Border x:Name="Indicator" Width="3" Height="16" CornerRadius="1.5" Margin="-8,0,0,0" HorizontalAlignment="Left"
+                                            Background="{DynamicResource Ordexa.Accent}" Visibility="Collapsed" />
+                                    <ContentPresenter VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bg" Property="Background" Value="{DynamicResource Ordexa.ListHover}" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Bg" Property="Background" Value="{DynamicResource Ordexa.ListSelection}" />
+                                    <Setter TargetName="Indicator" Property="Visibility" Value="Visible" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextOnSelection}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Plain hover row (folders) -->
+            <Style x:Key="HoverRow" TargetType="Border">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Height" Value="28" />
+                <Setter Property="Padding" Value="10,0,2,0" />
+                <Setter Property="Margin" Value="0,0,0,2" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Ordexa.ListHover}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- File list and batch rename preview rows -->
+            <Style x:Key="ListHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Padding" Value="12,0" />
+            </Style>
+            <Style x:Key="ListRow" TargetType="DataGridRow">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Ordexa.DividerRow}" />
+                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextPrimary}" />
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DataGridRow">
+                            <Grid>
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <SelectiveScrollingGrid>
+                                        <SelectiveScrollingGrid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </SelectiveScrollingGrid.ColumnDefinitions>
+                                        <SelectiveScrollingGrid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </SelectiveScrollingGrid.RowDefinitions>
+                                        <DataGridCellsPresenter Grid.Column="1" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        <DataGridDetailsPresenter Grid.Column="1" Grid.Row="1" Visibility="{TemplateBinding DetailsVisibility}"
+                                                                  SelectiveScrollingGrid.SelectiveScrollingOrientation="Both" />
+                                        <DataGridRowHeader Grid.RowSpan="2" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical"
+                                                           Visibility="{Binding HeadersVisibility, RelativeSource={RelativeSource AncestorType=DataGrid}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, ConverterParameter={x:Static DataGridHeadersVisibility.Row}}" />
+                                    </SelectiveScrollingGrid>
+                                </Border>
+                                <Border x:Name="FocusRing" BorderBrush="{DynamicResource Ordexa.Focus}" BorderThickness="2" Visibility="Collapsed" IsHitTestVisible="False" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsSelected" Value="True" />
+                                        <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Ordexa.ListHover}" />
+                    </Trigger>
+                    <!-- Same look with or without window focus -->
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Ordexa.ListSelection}" />
+                        <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextOnSelection}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ListCell" TargetType="DataGridCell">
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <!-- Beats the system theme's "highlight text" color on selected cells; the row decides the text color -->
+                <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=DataGridRow}}" />
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DataGridCell">
+                            <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="FlushCell" TargetType="DataGridCell" BasedOn="{StaticResource ListCell}">
+                <Setter Property="Padding" Value="0" />
+            </Style>
+
+            <!-- ============ Dialogs ============ -->
+            <Style x:Key="DialogWindow" TargetType="Window" BasedOn="{StaticResource {x:Type Window}}">
+                <Setter Property="Background" Value="{DynamicResource Ordexa.CardSurface}" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextPrimary}" />
+                <Setter Property="ShowInTaskbar" Value="False" />
+            </Style>
+            <Style x:Key="DialogFooter" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource Ordexa.SidebarBackground}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Ordexa.Border}" />
+                <Setter Property="BorderThickness" Value="0,1,0,0" />
+                <Setter Property="Padding" Value="24,16" />
+            </Style>
+            <Style x:Key="FieldLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.TextSecondary}" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="FieldBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+            <!-- Validation message under a field: error glyph + text, red -->
+            <Style x:Key="FieldError" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{DynamicResource Ordexa.Danger}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="6,0,0,0" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
