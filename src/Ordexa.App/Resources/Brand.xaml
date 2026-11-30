@@ -1,0 +1,58 @@
+<!-- The Ordexa symbol for use inside the app (Assets/Brand/ordexa-symbol-48.svg in XAML; WPF cannot draw SVG). -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="OrdexaSymbol48">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing>
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Offset="0" Color="#1F9384" />
+                            <GradientStop Offset="1" Color="#107468" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,48,48" RadiusX="10.5" RadiusY="10.5" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#33FFFFFF" Thickness="1" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0.5,0.5,47,47" RadiusX="10" RadiusY="10" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- Opacity on each tab+body pair so the overlap shows no seam -->
+                <DrawingGroup Opacity="0.55">
+                    <GeometryDrawing Brush="White">
+                        <GeometryDrawing.Geometry>
+                            <GeometryGroup>
+                                <RectangleGeometry Rect="10,10,10,4" RadiusX="1.5" RadiusY="1.5" />
+                                <RectangleGeometry Rect="10,12,28,6" RadiusX="2" RadiusY="2" />
+                            </GeometryGroup>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+                <DrawingGroup Opacity="0.78">
+                    <GeometryDrawing Brush="White">
+                        <GeometryDrawing.Geometry>
+                            <GeometryGroup>
+                                <RectangleGeometry Rect="19,20,10,4" RadiusX="1.5" RadiusY="1.5" />
+                                <RectangleGeometry Rect="10,22,28,6" RadiusX="2" RadiusY="2" />
+                            </GeometryGroup>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+                <GeometryDrawing Brush="White">
+                    <GeometryDrawing.Geometry>
+                        <GeometryGroup>
+                            <RectangleGeometry Rect="28,30,10,4" RadiusX="1.5" RadiusY="1.5" />
+                            <RectangleGeometry Rect="10,32,28,6" RadiusX="2" RadiusY="2" />
+                        </GeometryGroup>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+</ResourceDictionary>

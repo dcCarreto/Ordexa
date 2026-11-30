@@ -1,0 +1,248 @@
+<!-- UI strings (English). Strings.pt-BR.xaml has the same keys in Portuguese (loaded over these, so a missing key shows in English). {0}, {1}… are filled in by code. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="AppTitle">Ordexa</sys:String>
+    <sys:String x:Key="About_Text">Ordexa {0}&#10;&#10;Organize the files scattered around your PC.</sys:String>
+
+    <!-- Common buttons -->
+    <sys:String x:Key="Button_OK">OK</sys:String>
+    <sys:String x:Key="Button_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Button_Yes">Yes</sys:String>
+    <sys:String x:Key="Button_No">No</sys:String>
+    <sys:String x:Key="Button_Browse">Browse…</sys:String>
+    <sys:String x:Key="Button_Save">Save</sys:String>
+
+    <!-- Sections -->
+    <sys:String x:Key="Section_Folders">FOLDERS TO ORGANIZE</sys:String>
+    <sys:String x:Key="Section_Destinations">DESTINATIONS</sys:String>
+    <sys:String x:Key="Section_Categories">CATEGORIES</sys:String>
+    <sys:String x:Key="Section_History">HISTORY</sys:String>
+    <sys:String x:Key="Section_Rules">RULES</sys:String>
+    <sys:String x:Key="Section_Cleanup">CLEAN UP</sys:String>
+
+    <!-- Actions -->
+    <sys:String x:Key="Action_Refresh">Refresh</sys:String>
+    <sys:String x:Key="Action_MoveTo">Move to…</sys:String>
+    <sys:String x:Key="Action_CopyTo">Copy to…</sys:String>
+    <sys:String x:Key="Action_Rename">Rename</sys:String>
+    <sys:String x:Key="Action_BatchRename">Batch rename…</sys:String>
+    <sys:String x:Key="Action_Delete">Delete</sys:String>
+    <sys:String x:Key="Action_DeletePermanently">Delete permanently</sys:String>
+    <sys:String x:Key="Action_Undo">Undo</sys:String>
+    <sys:String x:Key="Action_Open">Open</sys:String>
+    <sys:String x:Key="Action_ShowInExplorer">Show in Explorer</sys:String>
+    <sys:String x:Key="Action_MoveHere">Move selected files here</sys:String>
+    <sys:String x:Key="Action_CopyHere">Copy selected files here</sys:String>
+    <sys:String x:Key="Action_MoveHereShort">Move here</sys:String>
+    <sys:String x:Key="Action_CopyHereShort">Copy here</sys:String>
+    <sys:String x:Key="Action_More">More options</sys:String>
+    <sys:String x:Key="Action_OpenFolder">Open folder</sys:String>
+    <sys:String x:Key="Action_RenameDestination">Rename folder…</sys:String>
+    <sys:String x:Key="Action_RemoveDestination">Remove from Ordexa</sys:String>
+    <sys:String x:Key="Action_RecreateFolder">Recreate folder</sys:String>
+    <sys:String x:Key="Action_AddFolder">Add folder</sys:String>
+    <sys:String x:Key="Action_AddDestination">Add destination</sys:String>
+    <sys:String x:Key="Action_RemoveFolder">Stop organizing this folder</sys:String>
+    <sys:String x:Key="Action_IncludeSubfolders">Include subfolders</sys:String>
+    <sys:String x:Key="Action_LoadPreview">Download and preview</sys:String>
+    <sys:String x:Key="Action_About">About</sys:String>
+    <sys:String x:Key="Action_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Action_AddRule">Add rule</sys:String>
+    <sys:String x:Key="Action_RemoveRule">Remove rule</sys:String>
+    <sys:String x:Key="Action_ApplyRules">Apply rules</sys:String>
+    <sys:String x:Key="Action_SortByDate">Sort into year and month folders…</sys:String>
+    <sys:String x:Key="Action_SelectExtraCopies">Select extra copies</sys:String>
+    <sys:String x:Key="Hint_SelectExtraCopies">Selects every copy except the oldest one of each file. Press Delete afterwards to send them to the Recycle Bin.</sys:String>
+    <sys:String x:Key="Search_Placeholder">Search by name (Ctrl+F)</sys:String>
+
+    <!-- Welcome -->
+    <sys:String x:Key="Welcome_Title">Welcome to Ordexa</sys:String>
+    <sys:String x:Key="Welcome_Text">Choose the folders Ordexa should organize. Subfolders are included, and system and program files are always left alone. You can change this at any time.</sys:String>
+    <sys:String x:Key="Welcome_Other">Choose another folder…</sys:String>
+    <sys:String x:Key="Folder_Downloads">Downloads</sys:String>
+    <sys:String x:Key="Folder_Desktop">Desktop</sys:String>
+    <sys:String x:Key="Folder_Documents">Documents</sys:String>
+    <sys:String x:Key="Folder_Pictures">Pictures</sys:String>
+    <sys:String x:Key="Folder_Music">Music</sys:String>
+    <sys:String x:Key="Folder_Videos">Videos</sys:String>
+    <sys:String x:Key="Folder_TopLevelOnly">Top level only</sys:String>
+    <sys:String x:Key="Destinations_Empty">Add a destination, then drag files onto it.</sys:String>
+    <sys:String x:Key="Destination_Missing">Folder not found</sys:String>
+    <sys:String x:Key="Hint_DestinationShortcut">Keyboard shortcut: moves the selected files here (add Shift to copy)</sys:String>
+
+    <!-- Columns -->
+    <sys:String x:Key="Column_Name">Name</sys:String>
+    <sys:String x:Key="Column_Type">Type</sys:String>
+    <sys:String x:Key="Column_Size">Size</sys:String>
+    <sys:String x:Key="Column_Modified">Modified</sys:String>
+    <sys:String x:Key="Column_Folder">Folder</sys:String>
+
+    <!-- Categories -->
+    <sys:String x:Key="Category_All">All files</sys:String>
+    <sys:String x:Key="Category_Documents">Documents</sys:String>
+    <sys:String x:Key="Category_Spreadsheets">Spreadsheets</sys:String>
+    <sys:String x:Key="Category_Presentations">Presentations</sys:String>
+    <sys:String x:Key="Category_Pdf">PDF</sys:String>
+    <sys:String x:Key="Category_Images">Images</sys:String>
+    <sys:String x:Key="Category_Audio">Audio</sys:String>
+    <sys:String x:Key="Category_Video">Video</sys:String>
+    <sys:String x:Key="Category_Installers">Installers</sys:String>
+    <sys:String x:Key="Category_Archives">Archives</sys:String>
+    <sys:String x:Key="Category_Other">Other</sys:String>
+
+    <!-- Clean up -->
+    <sys:String x:Key="Cleanup_Duplicates">Duplicates</sys:String>
+    <sys:String x:Key="Cleanup_Large">Large files (100 MB+)</sys:String>
+    <sys:String x:Key="Cleanup_Old">Not changed in 90 days</sys:String>
+
+    <!-- Rules -->
+    <sys:String x:Key="Rules_Empty">A rule sends one kind of file to a destination when you click "Apply rules". Nothing moves by itself.</sys:String>
+    <sys:String x:Key="Rules_NeedDestination">Add a destination first: a rule moves files to one of your destinations.</sys:String>
+    <sys:String x:Key="Rules_NothingToDo">No listed file matches your rules.</sys:String>
+    <sys:String x:Key="Rules_PlanLine">• {0:N0} to {1}</sys:String>
+    <sys:String x:Key="Rule_Title">New rule</sys:String>
+    <sys:String x:Key="Rule_Help">When you click "Apply rules", the listed files that match go to the destination. A field left as it is matches anything.</sys:String>
+    <sys:String x:Key="Rule_Kind">Kind of file</sys:String>
+    <sys:String x:Key="Rule_Extensions">Extensions (optional, such as .pdf .docx)</sys:String>
+    <sys:String x:Key="Rule_From">From folder</sys:String>
+    <sys:String x:Key="Rule_To">Move to destination</sys:String>
+    <sys:String x:Key="Rule_AnyKind">Any kind</sys:String>
+    <sys:String x:Key="Rule_AnyFolder">Any folder</sys:String>
+    <sys:String x:Key="Rule_AnyFile">Any file</sys:String>
+    <sys:String x:Key="Rule_Summary">{0}{1} → {2}</sys:String>
+    <sys:String x:Key="Rule_SummaryFrom"> from {0}</sys:String>
+    <sys:String x:Key="Rule_TooBroad">This rule would move every file. Choose a kind of file, extensions or a folder.</sys:String>
+
+    <!-- Notification area -->
+    <sys:String x:Key="Tray_Open">Open Ordexa</sys:String>
+    <sys:String x:Key="Tray_StartWithWindows">Start with Windows</sys:String>
+    <sys:String x:Key="Tray_KeepRunning">Keep running when the window is closed</sys:String>
+    <sys:String x:Key="Tray_Exit">Exit</sys:String>
+    <sys:String x:Key="Tray_StillRunning">Ordexa keeps running here and watches your folders. Right-click its icon to exit.</sys:String>
+    <sys:String x:Key="Tray_NewFilesIn">{0:N0} new file(s) in {1}</sys:String>
+    <sys:String x:Key="Tray_NewFiles">{0:N0} new file(s) in your folders</sys:String>
+
+    <!-- Updates -->
+    <sys:String x:Key="Update_Ready">Ordexa {0} is ready. Click to install it.</sys:String>
+    <sys:String x:Key="Confirm_Update">A new version of Ordexa is ready: {0} (you have {1}).&#10;&#10;Install it now? Ordexa closes for a moment and opens again.</sys:String>
+    <sys:String x:Key="Error_UpdateStart">The update could not be started: {0}</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Action_Settings">Settings</sys:String>
+    <sys:String x:Key="Settings_Title">Settings</sys:String>
+    <sys:String x:Key="Settings_Language">Language</sys:String>
+    <sys:String x:Key="Settings_LanguageNote">Used the next time Ordexa opens.</sys:String>
+    <sys:String x:Key="Settings_LanguageLater">The new language is used the next time Ordexa opens.</sys:String>
+    <sys:String x:Key="Settings_Startup">Startup and closing</sys:String>
+    <sys:String x:Key="Settings_Updates">Updates</sys:String>
+    <sys:String x:Key="Settings_CheckForUpdates">Look for new versions automatically</sys:String>
+    <sys:String x:Key="Settings_UpdatesNote">Ordexa only asks GitHub whether there is a new version, once a day. Nothing about you or your files is sent.</sys:String>
+    <sys:String x:Key="Settings_Data">Settings, history and error log</sys:String>
+    <sys:String x:Key="Settings_OpenDataFolder">Open folder</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status_Scanning">Looking for files…</sys:String>
+    <sys:String x:Key="Status_Working">Working…</sys:String>
+    <sys:String x:Key="Status_FindingDuplicates">Looking for duplicates…</sys:String>
+    <sys:String x:Key="Status_Files">{0:N0} files</sys:String>
+    <sys:String x:Key="Status_FilesSelected">{0:N0} files · {1:N0} selected ({2})</sys:String>
+
+    <!-- History entries -->
+    <sys:String x:Key="History_Move">Moved {0} file(s) to {1}</sys:String>
+    <sys:String x:Key="History_Copy">Copied {0} file(s) to {1}</sys:String>
+    <sys:String x:Key="History_Rename">Renamed {0} to {1}</sys:String>
+    <sys:String x:Key="History_BatchRename">Renamed {0} file(s)</sys:String>
+    <sys:String x:Key="History_Recycle">Moved {0} file(s) to the Recycle Bin</sys:String>
+    <sys:String x:Key="History_DeletePermanently">Permanently deleted {0} file(s)</sys:String>
+    <sys:String x:Key="History_Rules">Applied rules to {0} file(s)</sys:String>
+    <sys:String x:Key="History_SortByDate">Sorted {0} file(s) by date into {1}</sys:String>
+
+    <!-- Confirmations -->
+    <sys:String x:Key="Confirm_Recycle">Move {0} file(s) to the Recycle Bin?</sys:String>
+    <sys:String x:Key="Confirm_DeletePermanently">Permanently delete {0} file(s)?&#10;&#10;This cannot be undone and the files will not go to the Recycle Bin.</sys:String>
+    <sys:String x:Key="Confirm_ProgramFiles">{0} of the selected file(s) are inside program folders. Other software may depend on them.&#10;&#10;Continue anyway?</sys:String>
+    <sys:String x:Key="Confirm_RemoveDestination">Remove "{0}" from Ordexa?&#10;&#10;The folder and its files stay on your disk.</sys:String>
+    <sys:String x:Key="Confirm_CloseWhileBusy">Files are still being processed.&#10;&#10;Stop and close Ordexa? A file that was only partly copied is removed. What was already done stays in the history, so you can undo it later.</sys:String>
+    <sys:String x:Key="Confirm_CreateFolder">The folder "{0}" does not exist. Create it?</sys:String>
+    <sys:String x:Key="Confirm_ApplyRules">Move {0:N0} file(s) as your rules say?</sys:String>
+
+    <!-- Errors -->
+    <sys:String x:Key="Error_Unexpected">Something went wrong: {0}</sys:String>
+    <sys:String x:Key="Error_ProtectedFolder">"{0}" is a system or program location. Ordexa does not organize it, to keep Windows and your programs working.</sys:String>
+    <sys:String x:Key="Error_ProtectedDestination">This is a system or program location and cannot be used as a destination.</sys:String>
+    <sys:String x:Key="Error_DestinationExists">This destination already exists.</sys:String>
+    <sys:String x:Key="Error_FolderExists">A folder with this name already exists.</sys:String>
+    <sys:String x:Key="Error_FileExists">A file with this name already exists.</sys:String>
+    <sys:String x:Key="Error_Operation">{0} file(s) could not be processed:</sys:String>
+    <sys:String x:Key="Error_More">…and {0} more.</sys:String>
+    <sys:String x:Key="Undo_KeepForRetry">Keep the rest in the history, so you can undo it after fixing the problem?</sys:String>
+    <sys:String x:Key="Error_Save">Your folders and history could not be saved: {0}</sys:String>
+
+    <!-- Rename -->
+    <sys:String x:Key="Rename_Title">Rename</sys:String>
+    <sys:String x:Key="Rename_Label">New name:</sys:String>
+
+    <!-- Conflict dialog -->
+    <sys:String x:Key="Conflict_Title">File already exists</sys:String>
+    <sys:String x:Key="Conflict_Message">A file named "{0}" already exists in "{1}".&#10;&#10;Replace sends the existing file to the Recycle Bin.</sys:String>
+    <sys:String x:Key="Conflict_ApplyToAll">Do this for all remaining conflicts</sys:String>
+    <sys:String x:Key="Conflict_Replace">Replace</sys:String>
+    <sys:String x:Key="Conflict_KeepBoth">Keep both</sys:String>
+    <sys:String x:Key="Conflict_Skip">Skip</sys:String>
+
+    <!-- Destination dialog -->
+    <sys:String x:Key="Destination_NewTitle">New destination</sys:String>
+    <sys:String x:Key="Destination_RenameTitle">Rename destination folder</sys:String>
+    <sys:String x:Key="Destination_Location">Location (where the folder is or will be created):</sys:String>
+    <sys:String x:Key="Destination_Name">Folder name:</sys:String>
+    <sys:String x:Key="Destination_ErrorLocation">Enter a full path, such as D:\Documents.</sys:String>
+    <sys:String x:Key="Destination_ErrorCharacters">The location contains characters that are not allowed in folder names (\ / : * ? " &lt; &gt; |).</sys:String>
+    <sys:String x:Key="Destination_ErrorDrive">The drive {0} is not available.</sys:String>
+    <sys:String x:Key="Destination_ErrorFile">"{0}" is a file, not a folder.</sys:String>
+    <sys:String x:Key="Destination_WillUse">Existing folder will be used: {0}</sys:String>
+    <sys:String x:Key="Destination_WillCreate">Folder will be created: {0}</sys:String>
+
+    <!-- Batch rename -->
+    <sys:String x:Key="BatchRename_Title">Batch rename</sys:String>
+    <sys:String x:Key="BatchRename_Pattern">Name pattern</sys:String>
+    <sys:String x:Key="BatchRename_TokensHelp">{name} original name · {n} or {n:000} counter · {date} or {date:yyyy-MM-dd} last modified · {ext} extension. The extension is always kept.</sys:String>
+    <sys:String x:Key="BatchRename_Find">Find</sys:String>
+    <sys:String x:Key="BatchRename_Replace">Replace with</sys:String>
+    <sys:String x:Key="BatchRename_Regex">Regular expression</sys:String>
+    <sys:String x:Key="BatchRename_Prefix">Prefix</sys:String>
+    <sys:String x:Key="BatchRename_Suffix">Suffix</sys:String>
+    <sys:String x:Key="BatchRename_Case">Letter case</sys:String>
+    <sys:String x:Key="BatchRename_CaseUnchanged">Unchanged</sys:String>
+    <sys:String x:Key="BatchRename_CaseUpper">UPPERCASE</sys:String>
+    <sys:String x:Key="BatchRename_CaseLower">lowercase</sys:String>
+    <sys:String x:Key="BatchRename_CaseTitle">Title Case</sys:String>
+    <sys:String x:Key="BatchRename_Start">Counter starts at</sys:String>
+    <sys:String x:Key="BatchRename_Current">Current name</sys:String>
+    <sys:String x:Key="BatchRename_New">New name</sys:String>
+    <sys:String x:Key="BatchRename_Problem">Problem</sys:String>
+    <sys:String x:Key="BatchRename_Apply">Rename</sys:String>
+    <sys:String x:Key="BatchRename_Summary">{0} file(s) will be renamed.</sys:String>
+    <sys:String x:Key="BatchRename_Problems">Fix {0} problem(s) to continue.</sys:String>
+
+    <!-- Preview -->
+    <sys:String x:Key="Preview_Empty">Select a file to see its preview.</sys:String>
+    <sys:String x:Key="Preview_Created">Created</sys:String>
+    <sys:String x:Key="Preview_Loading">Loading preview…</sys:String>
+    <sys:String x:Key="Preview_Failed">Preview not available: {0}</sys:String>
+    <sys:String x:Key="Preview_Damaged">This file can't be previewed. It may be damaged, incomplete, or not really a {0} file.</sys:String>
+    <sys:String x:Key="Preview_NeedsCodec">Windows can't open this image type yet. Install the free "HEIF Image Extensions" or "WebP Image Extensions" from the Microsoft Store.</sys:String>
+    <sys:String x:Key="Preview_EmptyFile">This file is empty.</sys:String>
+    <sys:String x:Key="Preview_NeedsMediaPlayer">Audio and video previews need Windows Media Player. To turn it on, open Settings › System › Optional features and add "Windows Media Player Legacy".</sys:String>
+    <sys:String x:Key="Preview_Protected">This file is protected with a password, so it can't be previewed.</sys:String>
+    <sys:String x:Key="Preview_OnlineOnly">This file is stored online only (OneDrive or another cloud service). Previewing it downloads it to this PC.</sys:String>
+    <sys:String x:Key="Preview_TooLarge">This file is too large to preview.</sys:String>
+    <sys:String x:Key="Preview_NotAvailable">No preview for this file type.</sys:String>
+    <sys:String x:Key="Preview_NeedsReader">Windows has no reader for this file type. Installing Microsoft Office or LibreOffice adds one.</sys:String>
+    <sys:String x:Key="Preview_NeedsWebView">SVG previews need the Microsoft Edge WebView2 Runtime, which comes with Windows 11. You can get it from microsoft.com/edge/webview2.</sys:String>
+    <sys:String x:Key="Preview_Truncated">[Preview shows only the beginning of this file.]</sys:String>
+    <sys:String x:Key="Preview_Page">Page {0} of {1}</sys:String>
+    <sys:String x:Key="Preview_Slide">Slide {0}</sys:String>
+    <sys:String x:Key="Preview_Empty_Document">This document has no text to preview.</sys:String>
+    <sys:String x:Key="Warning_ProgramFolder">This file is inside a program folder. Other software may depend on it — Ordexa will ask before changing it.</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ordexa.App/Ordexa.App.csproj" />
+    <Project Path="src/Ordexa.Core/Ordexa.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ordexa.Core.Tests/Ordexa.Core.Tests.csproj" />
+  </Folder>
+</Solution>

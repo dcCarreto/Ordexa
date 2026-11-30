@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="314" viewBox="0 0 164 314">
+  <defs><linearGradient id="wz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F9384"/><stop offset="1" stop-color="#0B5A52"/></linearGradient></defs>
+  <rect width="164" height="314" fill="url(#wz)"/>
+  <g transform="translate(-40 170) scale(1.3)" fill="#FFFFFF" opacity=".1">
+    <rect x="56" y="56" width="56" height="22" rx="8"/><rect x="56" y="68" width="144" height="32" rx="10"/>
+    <rect x="100" y="106" width="56" height="22" rx="8"/><rect x="56" y="118" width="144" height="32" rx="10"/>
+    <rect x="144" y="156" width="56" height="22" rx="8"/><rect x="56" y="168" width="144" height="32" rx="10"/>
+  </g>
+  <g transform="translate(18 28) scale(.5)" fill="#FFFFFF">
+    <g opacity=".55"><rect x="56" y="56" width="56" height="22" rx="8"/><rect x="56" y="68" width="144" height="32" rx="10"/></g>
+    <g opacity=".78"><rect x="100" y="106" width="56" height="22" rx="8"/><rect x="56" y="118" width="144" height="32" rx="10"/></g>
+    <rect x="144" y="156" width="56" height="22" rx="8"/><rect x="56" y="168" width="144" height="32" rx="10"/>
+  </g>
+</svg>
